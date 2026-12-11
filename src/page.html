@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>臺北市停車地圖（OpenStreetMap）</title>
+<style>/*__LEAFLET_CSS__*/</style>
+<style>
+html,body{margin:0;height:100%;font-family:system-ui,"Noto Sans TC",sans-serif}
+#app{display:flex;flex-direction:column;height:100%}
+#bar{padding:8px;display:flex;flex-wrap:wrap;gap:6px;background:#f4f4f5;border-bottom:1px solid #ccc}
+#bar select,#bar input,#bar button{font-size:16px;padding:6px;border:1px solid #bbb;border-radius:6px;background:#fff}
+#bar input{flex:1;min-width:120px}
+#map{flex:1;min-height:0}
+#info{padding:6px 10px;font-size:13px;background:#fafafa;border-top:1px solid #ccc;max-height:32vh;overflow:auto}
+.pop{font-size:14px;line-height:1.5;max-width:270px}.pop b{font-size:15px}
+.live{color:#1b7f46;font-weight:600}.nd{color:#6b7280}
+.leg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 3px 0 8px;border:1px solid #fff;outline:1px solid #888}.leg i:first-child{margin-left:0}
+.note{color:#555}
+</style></head><body><div id="app">
+<div id="bar">
+ <select id="mode"><option value="all">全部</option><option value="lot">停車場</option><option value="road">路邊停車</option></select>
+ <select id="dist"><option value="">全部行政區</option></select>
+ <select id="livef"><option value="">全部（含無即時資料）</option><option value="1">只看有即時剩餘</option></select>
+ <input id="q" placeholder="搜尋名稱／路名／地址" type="search">
+ <button id="loc">我的位置</button><button id="reload">重新整理</button>
+</div>
+<div id="map"></div>
+<div id="info">載入中…</div></div>
+<script>/*__LEAFLET_JS__*/</script>
+<script>
+/*__LIVE_JS__*/
+/*__APP_JS__*/
+</script></body></html>

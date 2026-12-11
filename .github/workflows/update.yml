@@ -1,0 +1,42 @@
+name: update-and-deploy
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'   # 每 10 分鐘（GitHub 排程可能延遲數分鐘到更久）
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['index.html', 'src/**', 'scripts/**', 'data/**', 'vendor/**', '.github/workflows/update.yml']
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 下載官方資料並產生 JSON
+        run: |
+          mkdir -p site/data
+          python scripts/build_data.py site/data
+          cp index.html site/index.html
+          ls -l site site/data
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
