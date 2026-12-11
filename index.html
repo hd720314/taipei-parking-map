@@ -758,10 +758,15 @@ function lotPop(l) {
     `收費：${esc(l.f)}<br>營業：${esc(l.h)}<br>電話：${esc(l.t)}<br>` +
     `<a href="${nav(l.y, l.x)}">Google 地圖導航</a> · <a href="${osm(l.y, l.x)}">OSM</a></div>`;
 }
+function inFeeHours(h) { // h = "09:00–17:00"，以臺北時間現在時刻判斷
+  const m = /(\d\d):(\d\d)\D+(\d\d):(\d\d)/.exec(h || ''); if (!m) return null;
+  const t = new Date(Date.now() + 8 * 3600e3), n = t.getUTCHours() * 60 + t.getUTCMinutes(), a = +m[1] * 60 + +m[2], b = +m[3] * 60 + +m[4];
+  return a === b ? true : a < b ? (n >= a && n < b) : (n >= a || n < b);
+}
 function roadPop(r) {
   const s = st(r.c, r.a);
   return `<div class=pop><b>${esc(r.n)}</b>（路邊停車路段，${r.k === '2' ? '機車' : '汽車'}）<br>${esc(r.d)}<br>總格位 ${r.c}<br>` +
-    (r.a == null ? `<span class=nd>○ 此路段官方未提供即時剩餘格數</span><br>`
+    (r.a == null ? `<span class=nd>○ 此路段官方未提供即時剩餘格數${inFeeHours(r.h) === false ? '（目前不在收費時段）' : ''}</span><br>`
       : `<span class=live>● 有即時資料</span>（${fmt(S.roadsMeta.updated)}）<br>剩餘：<b>${r.a}</b> 格（${LAB[s]}）<br>`) +
     `收費：${esc(r.f)}<br>收費時段：${esc(r.h)}<br>` +
     `<span style="color:#666">位置為該路段格位的代表點，非精確車格</span><br><a href="${nav(r.y, r.x)}">Google 地圖導航</a> · <a href="${osm(r.y, r.x)}">OSM</a></div>`;
